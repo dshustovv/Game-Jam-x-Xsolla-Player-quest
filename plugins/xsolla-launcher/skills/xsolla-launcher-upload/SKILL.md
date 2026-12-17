@@ -1,6 +1,6 @@
 ---
 name: xsolla-launcher-upload
-description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Published (visible to players) and bring them to one step before launcher generation (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
+description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Published (visible to players) and bring them to one step before launcher generation (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Also use when they have no project or launcher yet and want Claude to create them in the account through a browser (references/pa_browser_setup.md). Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
 ---
 
 # Xsolla Player Uploader: upload a game build
@@ -30,7 +30,7 @@ Build Loader is a native macOS/Windows program; it must run on the user's machin
 | Game build | `.zip`, `.7z`, `.rar`, `.tar(.gz)`, `.dmg`, a folder, a `.app`, a portable single `.exe`, or a Windows **installer** `.exe`/`.msi`. For a two-OS release: one input per OS. If they give only a file name, find it: `find ~/Desktop ~/Downloads ~/Documents -maxdepth 3 -iname '<name>*'` (Spotlight `mdfind` misses unindexed folders) |
 | Game name | used in the build description and work folder |
 | Media folder (optional) | cover, icon, logo, screenshots, `README.txt`, kept outside the game folder; see section 5b |
-| **API key** | Sign in at https://xsolla.com/for/free-to-play-pc/account/login, then PA → project → **Launcher** → **Edit launcher** → **Games** → **Set up** next to the game → **Builds › Game builds** → **API key (launcher ID)**. One key per game in PA; if the game does not exist yet they add it first (Edit launcher → Games) |
+| **API key** | Sign in at https://xsolla.com/for/free-to-play-pc/account/login, then PA → project → **Launcher** → **Edit launcher** → **Games** → **Set up** next to the game → **Builds › Game builds** → **API key (launcher ID)**. One key per game in PA. **With the user's consent Claude may read it from the page in a browser** (see "Browser steps with consent"); otherwise the user copies it. If the game does not exist yet they add it first (Edit launcher → Games). No project or launcher yet? See "No project or launcher yet" below |
 
 **Input formats** — the script handles them and reports `SUMMARY input_format=`:
 - `.zip`, `.tar*` — built in. `.dmg` — mounted with `hdiutil` on macOS (the `.app` and files next to it are copied,
@@ -57,12 +57,60 @@ uploaded from a Mac shows up in the launcher as a macOS build (seen in practice)
   contradicts the files (`you chose --platform …, but the build looks like …`).
 
 **Build Loader** (the one for *this computer's* OS — which is also the build's OS) is found automatically (unpacked copy in `~/xsolla_builds/_build_loader`, else `*build*loader*.zip`
-in Downloads/Desktop). Only if the script says `Build Loader not found`, ask them to download **BuildLoader.zip** for
-their computer's OS on the same PA page (**Builds › Game builds**) into Downloads, then rerun.
+in Downloads/Desktop). If the script says `Build Loader not found`, fetch it yourself: download
+`https://cdn.xsolla.net/launcher/build/Partners/build_loader.zip` (Xsolla CDN, one archive with the tools for both systems)
+into Downloads, e.g. `curl -L -o ~/Downloads/BuildLoader.zip <url>`, then rerun. Only if the download is blocked, ask them to
+download **BuildLoader.zip** for their computer's OS on the PA page (**Builds › Game builds**) into Downloads.
 
-**The key is a secret.** Pass it only via the `XSOLLA_BL_API_KEY` environment variable of the command; never write it
+**The key is a secret.** If you read it from the page, keep it in memory/shell variable only: never print it, never write it to a file, show only the masked form. Pass it only via the `XSOLLA_BL_API_KEY` environment variable of the command; never write it
 to files or repeat it in full (logs mask it as `ABCD…XYZ`). If it was pasted in chat, say once at the end that it
 can be regenerated in PA after testing.
+
+## No project or launcher yet (optional, browser)
+
+If the user has not registered, has no project, or has no launcher, they create them in Free to Play account
+(registration and sign-in are always theirs: confirmation code by email, no passwords for Claude). When they ask
+Claude to do the clicking, follow **`references/pa_browser_setup.md`**: project form, the 3-step launcher wizard
+(the OS list cannot be changed afterwards), URLs for Free to Play account and Publisher Account, and the browser
+pitfalls seen in real runs. Two things to remember:
+- The key for Build Loader is the **API key (launcher ID)** of the game (Builds › Game builds). The project API key
+  page (`/edit/api_key`) is a different key; it may refuse to create a key ("only one active API key until the
+  agreement is signed") and Claude must not disable keys it did not create.
+- Say what will be created before clicking Create; these are real entities in the account.
+
+## Browser steps with consent (API key, Executable files, build status, game page media)
+
+Only in a session that has a browser (built-in, Claude in Chrome, ego-browser) and a user already signed in.
+Offer each step in one line and act only after a yes; the user may answer yes once for all three.
+
+1. **API key (launcher ID).** Open the game → Set up → Builds › Game builds and read **API key (launcher ID)**.
+   Use it only as `XSOLLA_BL_API_KEY` for the upload command; do not echo it in chat.
+2. **Executable files.** After the upload, offer to fill the tab from the build instead of the user typing it: per OS
+   the start file exactly as in `SUMMARY executable_macos=` / `executable_windows=`, as a name with extension relative
+   to the game folder root (docs example: `game.exe`; a nested build looks like `game/game.app`). Nothing else goes into
+   this field: the Xsolla docs say it takes no extra arguments, and the launcher itself passes
+   `--xsolla-login-token` and `--xsolla-locale` to the game, so never type them in. Fixed arguments belong on the
+   *Startup arguments* tab. Redistributables go on the *Redistributables* tab.
+3. **Build status Draft → Published.** The upload already publishes (`--stage published` default). After it, read the
+   build row: Branch must be **master**. If it still shows Draft (for example after `--stage draft` or `none`),
+   offer pencil → **Set as published** → confirm → Close, and re-read the row.
+
+4. **Game page media.** Offer to adapt the user's pictures and texts to Xsolla's recommendations (section 5b,
+   `media_adapt.py`, `game-media-requirements`) and, with consent, to upload the `ready/` files and paste the
+   texts into Game page customization / Game info. Save changes, then open the **Draft** launcher and compare the game
+   page with the files. How the Player shows a game card (reference screenshot from Xsolla Player, Mini Apps section,
+   v0.4.1): small square icon, title, studio name, Install button, a carousel of wide 16:9 pictures (key art first,
+   then gameplay), a description with an optional banner image above the text, and category tags such as Free To Play
+   or Strategy. The Xsolla docs name the launcher fields (Background image, Game logos, About the game, Development
+   studio, trailer link, system requirements) but do not say which field feeds which element of the card, and give no
+   sizes for background and logo, so check the result in Draft instead of trusting a mapping. Texts and
+   categories: the game was usually made with Claude, so draft them yourself from what you know about it (the
+   project files, README, this conversation: genre, mechanics, setting, controls, engine, system requirements) and
+   show the draft in the user's language and in English (English is required). Never enter anything the user has not
+   approved; if you do not know the game well enough (an archive you have never seen), say so and ask instead of guessing.
+
+**The launcher is never touched.** Leave its stage as it is (usually Draft): no Generate installer, no Publish,
+no changes to launcher settings, unless the user explicitly asks. Only the **game builds** change status.
 
 ## Stop point — how far to go (ask once if unclear; default `ready`)
 
@@ -166,7 +214,7 @@ media/  cover.png|jpg  icon.png  logo.png  screenshots/  README.txt  (covers/ op
    `MEDIA_RESULT: OK|WARNINGS|MISSING`. Report the warnings in plain words and which file would fix each; sizes come
    from the `game-media-requirements` skill. Never resize or upscale their art without being asked.
    If `README.txt` is missing, offer to create it from `references/media_README_template.txt`: ask for each field, do
-   not invent descriptions, and write the file only after they answered.
+   write the file only after they answered. If the game was made in this session or in a project you can read, offer to draft the fields from it first and let them edit.
    Offer ready-to-upload copies: `python3 "<skill-dir>/scripts/media_adapt.py" --dir "<media>"` writes
    `<media>/ready/` (launcher_background_1920x1080.jpg, game_logo.png, content_tile_1120x630.jpg,
    content_image_1920x1080.jpg, icon_256x256.png, screenshots/shot_N_1920x1080.jpg). It centre-crops, never
@@ -185,7 +233,7 @@ media/  cover.png|jpg  icon.png  logo.png  screenshots/  README.txt  (covers/ op
    - **Icons** (launcher level, Settings → UI customization → Icons): App icons ← `ready/icon_256x256.png`.
    - Save changes. They reach players only after the launcher is published; say that in one line.
 3. The **Executable files** tab is only for the start file and launch arguments, not for pictures.
-4. If a field is missing from `README.txt`, say which one and let them write it; do not invent descriptions.
+4. If a field is missing from `README.txt`, say which one. Offer to draft it from the game itself (code, project files, earlier conversation) for their approval; if you have nothing to base it on, let them write it. Never invent facts about the game (features, genre, requirements) that you cannot see.
 
 ## 6. Launcher build: download, check, install (stop point `launcher` only)
 

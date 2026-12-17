@@ -1000,7 +1000,7 @@ h1, h2, .art, .step__n { -webkit-text-stroke: 0.4px currentColor; }
               <p>Games uploaded to Draft through the Game Jam quest. Install a build, play it, and send your feedback to the team.</p>
             </div>
             <div class="jam-intro__actions">
-              <a class="xui-btn xui-btn--secondary xui-btn--brand xui-btn--sm xui-btn--spread" href="https://dshustovv.github.io/Game-Jam-x-Publisher-quest/" target="_blank" rel="noopener">
+              <a class="xui-btn xui-btn--secondary xui-btn--brand xui-btn--sm xui-btn--spread" href="https://dshustovv.github.io/Game-Jam-x-Xsolla-Player-quest/" target="_blank" rel="noopener">
                 <span class="xui-btn__label">Upload your build</span><svg class="xui-btn__icon" width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon_arrow-right--line">
 <path id="Union" d="M11.9983 19.0824L18.0706 13.0111L2.99927 13.0111L2.99927 11.0111L18.0706 11.0111L11.9993 4.93985L13.4133 3.52579L21.1915 11.304C21.5821 11.6945 21.5821 12.3277 21.1915 12.7182L13.4124 20.4965L11.9983 19.0824Z" fill="currentColor"/>
@@ -1078,7 +1078,7 @@ h1, h2, .art, .step__n { -webkit-text-stroke: 0.4px currentColor; }
                 <h2 id="how-title">How a build gets here</h2>
                 <p>Every game on this page went through the Game Jam quest: twelve steps from a zip archive to a Draft build that testers can install.</p>
               </div>
-              <a class="xui-btn xui-btn--secondary xui-btn--brand xui-btn--sm xui-btn--spread" href="https://dshustovv.github.io/Game-Jam-x-Publisher-quest/" target="_blank" rel="noopener">
+              <a class="xui-btn xui-btn--secondary xui-btn--brand xui-btn--sm xui-btn--spread" href="https://dshustovv.github.io/Game-Jam-x-Xsolla-Player-quest/" target="_blank" rel="noopener">
                 <span class="xui-btn__label">Open the Game Jam quest</span><svg class="xui-btn__icon" width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon_arrow-right--line">
 <path id="Union" d="M11.9983 19.0824L18.0706 13.0111L2.99927 13.0111L2.99927 11.0111L18.0706 11.0111L11.9993 4.93985L13.4133 3.52579L21.1915 11.304C21.5821 11.6945 21.5821 12.3277 21.1915 12.7182L13.4124 20.4965L11.9983 19.0824Z" fill="currentColor"/>
@@ -1234,7 +1234,7 @@ function renderDetail() {
         '<button class="xui-btn xui-btn--primary xui-btn--brand xui-btn--md" type="button" id="install"' + (canInstall && !installed ? '' : ' disabled') + '><span class="xui-btn__label">' + btnLabel + '</span></button>' +
         '<button class="xui-icon-btn xui-btn--md xui-btn--secondary xui-btn--brand" type="button" id="copy" aria-label="Copy build ID">' + ICONS.copy + '</button>' +
         '<button class="xui-icon-btn xui-btn--md xui-btn--secondary xui-btn--brand" type="button" id="star" aria-pressed="' + starred + '" aria-label="Add to favorites">' + (starred ? ICONS.starSolid : ICONS.star) + '</button>' +
-        '<a class="xui-icon-btn xui-btn--md xui-btn--secondary xui-btn--brand" href="https://dshustovv.github.io/Game-Jam-x-Publisher-quest/" target="_blank" rel="noopener" aria-label="Open the Game Jam quest">' + ICONS.settings + '</a>' +
+        '<a class="xui-icon-btn xui-btn--md xui-btn--secondary xui-btn--brand" href="https://dshustovv.github.io/Game-Jam-x-Xsolla-Player-quest/" target="_blank" rel="noopener" aria-label="Open the Game Jam quest">' + ICONS.settings + '</a>' +
       '</div><p class="d-hint" id="d-msg" role="status">' + (canInstall && !installed ? 'Installs the Draft build for testing. Players do not see it.' : (installed ? 'Played: ' + (state.played[b.buildId] || 0) + ' min' : '')) + '</p>' +
         (installed ? '<div class="d-log"><button class="xui-btn xui-btn--tertiary xui-btn--mono xui-btn--sm" type="button" id="log"><span class="xui-btn__label">Log 30 min of play (demo)</span></button></div>' : '') + '</div>' +
     '</div>' +
