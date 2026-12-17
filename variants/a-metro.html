@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xsolla Player Metro · Game Jam quest</title><style>:root{--ink:#111;--paper:#f3ecdc;--R:#e63946;--A:#1d7bf0;--B:#f4a100;--C:#1faa59;--S:#111}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;gap:12px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+.top b{letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.top .sp{flex:1}
+.seg{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:#fff;padding:4px 14px;font-weight:700}
+.seg button.on{background:#fff;color:var(--ink)}
+.pill{border:2px solid #fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:stretch}
+.h1{margin:0;font-size:clamp(44px,7.2vw,104px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;font-weight:900}
+.h1 span{background:var(--ink);color:var(--paper);padding:0 .12em;display:inline-block;transform:rotate(-1.2deg)}
+.lead{font-size:18px;max-width:640px;margin:14px 0 0}
+.ticket{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;background:var(--paper);border:3px solid var(--ink);border-radius:50%}
+.ticket:before{left:-13px}.ticket:after{right:-13px}
+.stg{display:flex;flex-direction:column;gap:6px;margin-top:auto}.stg div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.stg i{width:16px;height:16px;border-radius:50%;border:4px solid var(--c);flex:none}.stg .d i{background:var(--c)}.stg span{margin-left:auto;font-size:12px}
+.ticket small{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:11px;opacity:.65}
+.big{font-size:54px;font-weight:900;line-height:1;letter-spacing:-.04em}
+.bar{height:16px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--R) 0 25%,var(--A) 25% 50%,var(--B) 50% 75%,var(--C) 75% 100%)}
+.row{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.map{margin:16px 0;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 16px 8px;overflow-x:auto}
+.map ol{list-style:none;margin:0;padding:0;display:flex;min-width:760px;position:relative}
+.map li{flex:1;text-align:center;position:relative;padding-top:26px;font-size:12px;font-weight:700;line-height:1.15}
+.map li:before{content:"";position:absolute;top:8px;left:0;right:0;height:8px;background:var(--c)}
+.map li:first-child:before{left:50%}.map li:last-child:before{right:50%}
+.map li i{position:absolute;top:0;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:5px solid var(--c);z-index:1}
+.map li.d i{background:var(--c)}
+.map li.n i{box-shadow:0 0 0 5px rgba(0,0,0,.15)}
+.map li.n:after{content:"▶ NEXT";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:0 5px}
+.map a{text-decoration:none;display:block;padding:2px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.lcol{display:flex;flex-direction:column;gap:16px}
+.line{background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.line.full{grid-column:1/-1}
+.lh{background:var(--c);color:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.lh .no{background:#fff;color:var(--c);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:18px}
+.lh .sp{flex:1}
+.lh.dk{color:#fff}
+.sts{padding:6px 14px 6px 40px;position:relative}
+.sts:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:8px;background:var(--c)}
+.st{position:relative;padding:10px 0 12px;border-bottom:2px dashed #0002}
+.st:last-child{border:0}
+.dot{position:absolute;left:-30px;top:12px;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--c);padding:0;z-index:1}
+.st.d .dot{background:var(--c)}
+.st.d .dot:after{content:"✓";color:#fff;font-weight:900;position:absolute;inset:-6px;display:grid;place-items:center;font-size:15px}
+.st h3{margin:0 0 3px;font-size:19px;letter-spacing:-.01em}
+.st .xp{font-size:11px;font-weight:800;background:var(--ink);color:#fff;border-radius:4px;padding:1px 6px;vertical-align:2px;margin-left:6px}
+.st p{margin:0 0 8px;font-size:14.5px}
+.st.d h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;margin:0 6px 6px 0}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.c{background:var(--c)}
+pre{margin:0 0 8px;background:#111;color:#9ef0b5;border-radius:8px;padding:9px 11px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:auto}
+.note{display:none;background:#ffe3e3;border:2px solid var(--R);border-radius:8px;padding:6px 10px;font-weight:700;margin-bottom:8px}
+details.sub{margin:4px 0 8px;border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
+details.sub summary{padding:7px 12px;font-weight:800;cursor:pointer}
+details.sub div{padding:0 12px 10px;font-size:14px}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:22px;text-transform:uppercase;letter-spacing:-.01em}
+.panel{display:flex;flex-direction:column}.badges{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;flex:1}.bd{display:flex;flex-direction:column;justify-content:center}
+.bd{border:3px solid var(--ink);border-radius:10px;padding:8px;text-align:center;font-size:12px;opacity:.38;background:var(--paper)}
+.bd.g{opacity:1;background:var(--B)}
+.bd b{display:block;font-size:14px}
+.sign{background:var(--B);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sign h4{margin:0 0 3px;font-size:15px;text-transform:uppercase}
+.sign p{margin:0;font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.how div{border-left:6px solid var(--c);padding:2px 0 2px 10px;font-size:14px}
+.how b{display:block;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 4px;font-size:13px}
+@media(max-width:860px){.hero,.lines,.cols,.sign{grid-template-columns:1fr}.how{grid-template-columns:1fr}.line.full{grid-column:auto}}
+</style></head><body><div id="app"></div><script>/* Shared quest logic: data, state, persistence. Skins only render. */
+(function () {
+  var REPO = 'https://raw.githubusercontent.com/dshustovv/Game-Jam-x-Xsolla-Player-quest/main/';
+  var LINKS = {
+    login: 'https://xsolla.com/for/free-to-play-pc/account/login',
+    zip: REPO + 'xsolla-launcher-upload.zip',
+    drive: 'https://drive.google.com/drive/folders/1fg2eKL1p2SlPey1_H4k4zu1-GTJRgy1A',
+    airtable: 'https://airtable.com/appq254qpBez2jhLs/pageesonRh96TBGCC/form',
+    discord: 'https://discord.gg/9SjBagtZC',
+    media: REPO + 'game-media-requirements.zip'
+  };
+  var KEY = 'xq-v3';
+  var STAGES = [
+    { k: 'R', name: 'Free to Play account', ach: 'First Steps', ids: ['r1', 'r2'] },
+    { k: 'A', name: 'Skill Ready', ach: 'Skill Smith', ids: ['p1', 'p2'] },
+    { k: 'B', name: 'Published Build', ach: 'Build Publisher', ids: ['u1', 'u2'] },
+    { k: 'C', name: 'Game Page', ach: 'Live Build', ids: ['v1', 'v2'] }
+  ];
+  var XP = { r1: 100, r2: 50, p1: 50, p2: 100, u1: 100, u2: 250, v1: 100, v2: 100, s1: 100 };
+  var RANKS = [[0, 'Jam Rookie'], [150, 'Scout'], [350, 'Build Crafter'], [600, 'Release Master'], [900, 'Launcher Legend']];
+  function guessOs() {
+    try { return /win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') ? 'win' : 'mac'; } catch (e) { return 'mac'; }
+  }
+  var state = { os: guessOs(), done: { mac: {}, win: {} }, dl: false, open: {}, copied: '', recent: '' };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { state.os = saved.os || state.os; state.done = saved.done || state.done; state.dl = !!saved.dl; } } catch (e) {}
+  var listeners = [];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ os: state.os, done: state.done, dl: state.dl })); } catch (e) {} }
+  function emit() { listeners.forEach(function (f) { f(); }); }
+
+  function steps() {
+    var M = state.os === 'mac';
+    return [
+      { id: 'r1', stage: 'R', title: 'Sign up in Free to Play account', xp: XP.r1,
+        text: 'Open xsolla.com/for/free-to-play-pc/account/login and sign up. Enter your first and last name, your role, the company name (your full name if you sign up as an individual) and your country or region. The password needs at least 8 characters with a digit, a capital and a lowercase letter. Later sign-ins may ask for a confirmation code from your email.',
+        link: { href: LINKS.login, label: 'Open sign-up and sign-in' } },
+      { id: 'r2', stage: 'R', title: 'Stay signed in in your browser', xp: XP.r2,
+        text: 'Claude sets up your project and launcher and reads the game’s key in a browser where you are signed in: the built-in browser of the Claude desktop app, Claude in Chrome, or ego-browser on macOS. You sign in and type any confirmation code yourself, Claude never enters your password or code. Claude clicks agreement buttons (Terms of Use and similar) only after you say yes to that exact button. Already have a project and a launcher? Claude uses them.' },
+      { id: 'p1', stage: 'A', title: 'Download the skill', xp: XP.p1, dl: true,
+        text: 'Save xsolla-launcher-upload.zip to your computer. Do not unzip it: Claude Code reads the zip as it is.',
+        link: { href: LINKS.zip, label: 'Download xsolla-launcher-upload.zip', dl: true } },
+      { id: 'p2', stage: 'A', title: 'Drag the file into Claude Code', xp: XP.p2,
+        text: 'Open Claude Code on the ' + (M ? 'Mac (macOS 12.4 or newer)' : 'Windows 10 (64-bit) PC') + ' that matches your game, drag the downloaded zip into the input line and press Enter. Claude installs the skill and finds or fetches Build Loader itself, so you do not download anything else.' },
+      { id: 'u1', stage: 'B', title: 'Tell Claude about your game', xp: XP.u1,
+        text: 'Give Claude your game (' + (M ? 'the .app or an archive with it' : 'the game folder or its archive') + '), its name and, if you have it, your media folder (cover, icon, logo, screenshots). Agree to the browser steps: Claude creates the project and the launcher if you have none (a launcher starts with Windows and the OS list can only grow, so expect Windows + macOS, you still upload only your own build), reads the game’s API key (it shows only a masked form) and checks the build before the upload.',
+        prompt: 'Upload my game to Xsolla Player with the xsolla-launcher-upload skill.\nGame: <name>\nBuild: <path to ' + (M ? 'the .app or archive' : 'the folder or archive') + '>\nMedia folder: <path, optional>\nI agree to the browser steps.' },
+      { id: 'u2', stage: 'B', title: 'Claude uploads and publishes', xp: XP.u2,
+        text: 'Claude uploads the build and sets it to Published, so players of your launcher can get it. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Wait for its summary with the start file, size and Published status, then tick the box.' },
+      { id: 'v1', stage: 'C', title: 'Approve the start file and Published status', xp: XP.v1,
+        text: 'Claude fills the Executable files tab from your build (' + (M ? 'the name of your .app' : 'for example game.exe') + ', it checks the file extension matches the system: ' + (M ? '.app, never a .dmg, .zip or the binary inside' : '.exe, never a .zip, .msi or an installer') + ') and checks that the build row shows Branch = master (Published). If it still says draft, Claude offers Set as published. Read what it enters and say yes. The launcher itself stays untouched.' },
+      { id: 'v2', stage: 'C', title: 'Approve the game page', xp: XP.v2,
+        text: 'Claude adapts your pictures to the recommended sizes, drafts About the game, genre and system requirements from your game, and fills the game page: name, description, icon and cover. Edit the texts, say yes, then open the Draft launcher and compare. This is the last step in Xsolla: the build is Published and the page is filled in.' },
+      { id: 's1', stage: 'S', title: 'Submit your game to the organizers', xp: XP.s1, submit: true,
+        text: 'Keep your release in Xsolla Player and send the organizers a backup of the same version: a ZIP in the shared Google Drive folder and the Airtable form with a link to that ZIP. Mark this step done only after Airtable confirms: Thank you for submitting the form!' }
+    ];
+  }
+  var SUBMIT = {
+    zip: 'Jam_Team_Game_Version_Platform.zip\n├── build/         complete playable build\n├── media/\n│   ├── cover.png      main cover artwork\n│   ├── icon.png       game icon, if available\n│   ├── logo.png       logo on transparent background\n│   ├── covers/        extra covers, if any\n│   └── screenshots/   gameplay screenshots\n└── README.txt         description and launch instructions',
+    parts: [
+      ['1. Prepare one ZIP per version and platform', 'Name it Jam_Team_Game_Version_Platform.zip, for example Jam2026_Nova_Starfall_1.0_Windows.zip. Submit Windows and macOS separately. Include the complete game folder (for macOS keep the .app bundle intact), the cover and screenshots as PNG or JPG, and an English README.txt: title, team, jam, version, platform, engine, short description, genre, controls, start file path relative to the ZIP root (for example build/MyGame.app), dependencies and known issues. Extract the ZIP into a new folder and launch the game once to check it.'],
+      ['2. Upload your ZIP to Google Drive', 'Open the shared folder, choose New → File upload, wait until the upload completes, then Share → Copy link. Copy the link to the ZIP file, not the folder. Use a unique filename and never replace another team’s files. Everyone with the folder link can see and edit its contents, so upload only material you agree to share.'],
+      ['3. Complete the Airtable form', 'Enter team name, contact email, game title, jam and edition, version, platform, engine and start file path. Add your non-secret Xsolla account and project ID if available, choose your Xsolla upload status, paste the ZIP link and confirm the permission. You can submit the backup even if the Xsolla upload failed. Never put API keys, passwords or login tokens in the ZIP, screenshots or form.'],
+      ['4. Confirm the handoff', 'Click Submit in Airtable and wait for “Thank you for submitting the form!”. Then return here and mark this step done. Uploading to Drive alone does not submit your application.']
+    ]
+  };
+  var NOTES = [
+    ['The computer sets the platform', 'A Windows game uploaded from a Mac shows up as a macOS build. Upload each build from a computer with the same OS.'],
+    ['The key is a secret', 'Claude reads it from your account only after you agree and shows just a masked form. Never paste it in a chat or a screenshot. If it leaks, regenerate it in Free to Play account.'],
+    ['Next versions are patches', 'Upload a new archive with the same game name and only the changes go out. List files your game rewrites, like saves, in the ignore list.']
+  ];
+  var HOW = [
+    ['Register', 'Sign up in Free to Play account and stay signed in in your browser. Claude creates the project and the launcher for you.'],
+    ['Prepare', 'Use a Mac (macOS 12.4+) or Windows 10 (64-bit) PC and add one skill to Claude Code. Claude finds or fetches Build Loader itself. Keep the game path in Latin letters.'],
+    ['Upload', 'Give Claude your game and its name. With your consent it reads the game’s key, checks the build, uploads it and sets it to Published.'],
+    ['Finish the page', 'Claude sets the start file, adapts your pictures and drafts the page texts. You approve each step. The finish: a Published build with its game page filled in.']
+  ];
+
+  var XQ = window.XQ = {
+    links: LINKS, stages: STAGES, ranks: RANKS, submit: SUBMIT, notes: NOTES, how: HOW, state: state,
+    steps: steps,
+    isDone: function (id) { return !!state.done[state.os][id]; },
+    count: function () { return steps().filter(function (s) { return state.done[state.os][s.id]; }).length; },
+    total: function () { return steps().length; },
+    xp: function () { return steps().reduce(function (a, s) { return a + (state.done[state.os][s.id] ? s.xp : 0); }, 0); },
+    xpMax: function () { return steps().reduce(function (a, s) { return a + s.xp; }, 0); },
+    rank: function () { var x = XQ.xp(), r = RANKS[0], next = null; RANKS.forEach(function (q) { if (x >= q[0]) r = q; }); RANKS.forEach(function (q) { if (!next && q[0] > x) next = q; }); return { name: r[1], from: r[0], next: next }; },
+    stageDone: function (k) { var st = STAGES.filter(function (s) { return s.k === k; })[0]; return st.ids.every(function (id) { return state.done[state.os][id]; }); },
+    stageCount: function (k) { var st = STAGES.filter(function (s) { return s.k === k; })[0]; return st.ids.filter(function (id) { return state.done[state.os][id]; }).length; },
+    badges: function () {
+      var b = STAGES.map(function (s) { return { name: s.ach, sub: s.name, got: XQ.stageDone(s.k), key: s.k }; });
+      b.push({ name: 'Release Master', sub: '600 XP', got: XQ.xp() >= 600, key: 'X' });
+      b.push({ name: 'Completionist', sub: 'all nine steps', got: XQ.count() === XQ.total(), key: 'Z' });
+      return b;
+    },
+    next: function () { var s = steps().filter(function (x) { return !state.done[state.os][x.id]; })[0]; return s || null; },
+    toggle: function (id) {
+      var s = steps().filter(function (x) { return x.id === id; })[0];
+      if (s && s.dl && !state.dl && !state.done[state.os][id]) { return false; }
+      state.done[state.os][id] = !state.done[state.os][id];
+      state.recent = state.done[state.os][id] ? id : '';
+      save(); emit(); return true;
+    },
+    markDownloaded: function () { state.dl = true; save(); emit(); },
+    setOs: function (o) { state.os = o; save(); emit(); },
+    reset: function () { if (confirm('Reset your progress for both systems?')) { state.done = { mac: {}, win: {} }; state.dl = false; save(); emit(); } },
+    toggleOpen: function (k) { state.open[k] = !state.open[k]; emit(); },
+    copy: function (k, text) {
+      function ok() { state.copied = k; emit(); setTimeout(function () { state.copied = ''; emit(); }, 1400); }
+      try { navigator.clipboard.writeText(text).then(ok, ok); } catch (e) { ok(); }
+    },
+    esc: function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); },
+    mount: function (render) {
+      var app = document.getElementById('app');
+      var busy = false;
+      function paint() { if (busy) return; busy = true; requestAnimationFrame(function () { busy = false; var y = window.scrollY; app.innerHTML = render(); window.scrollTo(0, y); }); }
+      listeners.push(paint);
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-a]'); if (!t) return;
+        var a = t.getAttribute('data-a'), v = t.getAttribute('data-v');
+        if (a === 'tick') { if (!XQ.toggle(v)) { var n = document.getElementById('dlnote'); if (n) n.style.display = 'block'; } }
+        else if (a === 'os') XQ.setOs(v);
+        else if (a === 'open') XQ.toggleOpen(v);
+        else if (a === 'dl') { XQ.markDownloaded(); }
+        else if (a === 'copy') { var p = steps().filter(function (s) { return s.id === v; })[0]; XQ.copy(v, p.prompt); }
+        else if (a === 'copyzip') XQ.copy('zip', SUBMIT.zip);
+        else if (a === 'reset') XQ.reset();
+      });
+      paint();
+    }
+  };
+})();
+</script><script>(function () {
+  var C = { R: 'var(--R)', A: 'var(--A)', B: 'var(--B)', C: 'var(--C)', S: 'var(--S)' };
+  function step(s, i) {
+    var done = XQ.isDone(s.id), h = '<div class="st' + (done ? ' d' : '') + '" id="st-' + s.id + '" style="--c:' + C[s.stage] + '">';
+    h += '<button class="dot" data-a="tick" data-v="' + s.id + '" aria-pressed="' + done + '" aria-label="Mark step ' + (i + 1) + ' done"></button>';
+    h += '<h3>' + (i + 1) + '. ' + XQ.esc(s.title) + '<span class="xp">+' + s.xp + ' XP</span></h3><p>' + XQ.esc(s.text) + '</p>';
+    if (s.dl) h += '<div class="note" id="dlnote">Download the file first, then tick this step.</div>';
+    if (s.link) h += '<a class="btn c" href="' + s.link.href + '" target="_blank" rel="noopener"' + (s.link.dl ? ' data-a="dl" download' : '') + '>' + (s.link.dl ? '⬇ ' : '↗ ') + XQ.esc(s.link.label) + '</a>';
+    if (s.dl && XQ.state.dl) h += '<span class="btn alt">✓ Downloaded</span>';
+    if (s.prompt) h += '<pre>' + XQ.esc(s.prompt) + '</pre><button class="btn alt" data-a="copy" data-v="' + s.id + '">' + (XQ.state.copied === s.id ? '✓ Copied' : 'Copy prompt') + '</button>';
+    if (s.submit) {
+      h += '<a class="btn c" href="' + XQ.links.drive + '" target="_blank" rel="noopener">↗ Drive folder</a><a class="btn c" href="' + XQ.links.airtable + '" target="_blank" rel="noopener">↗ Airtable form</a>';
+      XQ.submit.parts.forEach(function (p, k) { h += '<details class="sub"' + (k === 0 ? '' : '') + '><summary>' + XQ.esc(p[0]) + '</summary><div>' + XQ.esc(p[1]) + (k === 0 ? '<pre style="margin-top:8px">' + XQ.esc(XQ.submit.zip) + '</pre>' : '') + '</div></details>'; });
+    }
+    return h + '</div>';
+  }
+  function line(st, n, steps) {
+    var mine = steps.filter(function (s) { return s.stage === st.k; });
+    var full = st.k === 'S';
+    var h = '<section class="line' + (full ? ' full' : '') + '" style="--c:' + C[st.k] + '"><div class="lh"><span class="no">' + n + '</span><span>' + XQ.esc(st.name) + '</span><span class="sp"></span><span>' + (st.k === 'S' ? (XQ.isDone('s1') ? '1/1' : '0/1') : XQ.stageCount(st.k) + '/' + mine.length) + '</span></div><div class="sts">';
+    mine.forEach(function (s) { h += step(s, steps.indexOf(s)); });
+    return h + '</div></section>';
+  }
+  XQ.mount(function () {
+    var steps = XQ.steps(), r = XQ.rank(), n = XQ.count(), t = XQ.total(), nx = XQ.next(), os = XQ.state.os;
+    var stages = XQ.stages.concat([{ k: 'S', name: 'Hand-off to the organizers' }]);
+    var h = '<div class="top"><b>Xsolla Player Metro</b><span class="sp"></span><div class="seg"><button class="' + (os === 'mac' ? 'on' : '') + '" data-a="os" data-v="mac">macOS</button><button class="' + (os === 'win' ? 'on' : '') + '" data-a="os" data-v="win">Windows</button></div><span class="pill">' + n + ' / ' + t + ' stops</span></div><div class="wrap">';
+    h += '<div class="hero"><div><h1 class="h1">Get your jam build <span>into the Xsolla Player</span></h1><p class="lead">Nine stops take your game from a ZIP archive to a Published build and a backup package for the organizers. Claude Code drives: you register, add one skill, stay signed in and approve what Claude does.</p></div>';
+    h += '<aside class="ticket"><small>Route card · Game Jam x Xsolla Player</small><div class="big">' + n + '<span style="font-size:24px"> / ' + t + '</span></div><div class="bar"><i style="width:' + Math.round(n / t * 100) + '%"></i></div><div class="row"><span>' + r.name + '</span><span>' + XQ.xp() + ' / ' + XQ.xpMax() + ' XP</span></div><div class="stg">' + XQ.stages.map(function (x) { return '<div class="' + (XQ.stageDone(x.k) ? 'd' : '') + '" style="--c:' + C[x.k] + '"><i></i>' + XQ.esc(x.name) + '<span>' + XQ.stageCount(x.k) + '/2</span></div>'; }).join('') + '</div><div style="font-size:13px">' + (nx ? 'Next stop: <b>' + XQ.esc(nx.title) + '</b> · <a href="#st-' + nx.id + '">go</a>' : '<b>End of the line. Everyone out!</b>') + '</div></aside></div>';
+    h += '<nav class="map" aria-label="Route map"><ol>';
+    steps.forEach(function (s, i) { var d = XQ.isDone(s.id); h += '<li class="' + (d ? 'd ' : '') + (nx && nx.id === s.id ? 'n' : '') + '" style="--c:' + C[s.stage] + '"><a href="#st-' + s.id + '"><i></i>' + (i + 1) + '. ' + XQ.esc(s.title.split(' ').slice(0, 3).join(' ')) + '</a></li>'; });
+    h += '</ol></nav><div class="lines">';
+    var cols = [['R', 'C'], ['A', 'B']];
+    cols.forEach(function (c) { h += '<div class="lcol">'; c.forEach(function (k) { var i = stages.map(function (x) { return x.k; }).indexOf(k); h += line(stages[i], i + 1, steps); }); h += '</div>'; });
+    h += '</div><div style="margin-top:16px">' + line(stages[4], 5, steps) + '</div><div class="cols"><section class="panel"><h2>Badges</h2><div class="badges">';
+    XQ.badges().forEach(function (b) { h += '<div class="bd' + (b.got ? ' g' : '') + '"><b>' + XQ.esc(b.name) + '</b>' + XQ.esc(b.sub) + '</div>'; });
+    h += '</div></section><section class="panel"><h2>How it works</h2><div class="how">';
+    XQ.how.forEach(function (x, i) { h += '<div style="--c:' + C[['R', 'A', 'B', 'C'][i]] + '"><b>' + (i + 1) + '. ' + x[0] + '</b>' + XQ.esc(x[1]) + '</div>'; });
+    h += '</div></section></div><section class="sign">';
+    XQ.notes.forEach(function (x) { h += '<div><h4>⚠ ' + XQ.esc(x[0]) + '</h4><p>' + XQ.esc(x[1]) + '</p></div>'; });
+    h += '</section><div class="foot"><span>Game Jam x Xsolla Player · Build Loader 1.23.0 · progress is saved in this browser</span><span><a class="btn alt" href="' + XQ.links.discord + '" target="_blank" rel="noopener">Discord</a><button class="btn alt" data-a="reset">Reset</button></span></div></div>';
+    return h;
+  });
+})();
+</script></body></html>
