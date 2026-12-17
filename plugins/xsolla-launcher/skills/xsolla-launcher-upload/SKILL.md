@@ -82,13 +82,17 @@ pitfalls seen in real runs. Two things to remember:
 
 Only in a session that has a browser (built-in, Claude in Chrome, ego-browser) and a user already signed in.
 Offer each step in one line and act only after a yes; the user may answer yes once for all three.
+Agreement buttons (Terms of Use checkbox, "I agree", Accept, Finish on a form that contains one) are clicked only after a yes that names the document and the button; the yes covers that page only (see references/pa_browser_setup.md).
 
 1. **API key (launcher ID).** Open the game → Set up → Builds › Game builds and read **API key (launcher ID)**.
    Use it only as `XSOLLA_BL_API_KEY` for the upload command; do not echo it in chat.
 2. **Executable files.** After the upload, offer to fill the tab from the build instead of the user typing it: per OS
    the start file exactly as in `SUMMARY executable_macos=` / `executable_windows=`, as a name with extension relative
    to the game folder root (docs example: `game.exe`; a nested build looks like `game/game.app`). Nothing else goes into
-   this field: the Xsolla docs say it takes no extra arguments, and the launcher itself passes
+   this field. **Check the extension against the OS before typing:** macOS → `.app` (or a binary inside it is wrong,
+   give the `.app`), Windows → `.exe`; a `.dmg`, `.zip`, `.msi`, installer or folder name is never a start file. If the
+   build's real start file differs from `SUMMARY executable_*` (or the SUMMARY is empty), stop and ask the user rather
+   than guess. Compare the typed value with the build tree after saving. The Xsolla docs say it takes no extra arguments, and the launcher itself passes
    `--xsolla-login-token` and `--xsolla-locale` to the game, so never type them in. Fixed arguments belong on the
    *Startup arguments* tab. Redistributables go on the *Redistributables* tab.
 3. **Build status Draft → Published.** The upload already publishes (`--stage published` default). After it, read the

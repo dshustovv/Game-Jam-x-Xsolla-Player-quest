@@ -15,6 +15,16 @@ project API key (see "API keys" below).
 - Project, launcher and its login project are **real entities** in the account. Say what you are about to create
   (names, OS list) before you click Create. Do not delete or disable anything that was not created in this session.
 - Report names and IDs back in one short list; never print a key secret.
+- **Consent clicks (Terms of Use, agreements, cookie banners) with the user's permission.** Claude may tick
+  "I accept the Terms of Use" and press the button that submits the form, but only after the user said yes in chat
+  to that exact step (name the document and the button in the question, e.g. "tick *I accept the Terms of Use* and
+  press *Finish* on the new-project form?"). A yes covers that page only; ask again for the next agreement. Never
+  accept anything the user has not seen named, and never accept on behalf of a different account or an agreement
+  that binds payments or payouts without spelling that out.
+- Dropdowns on the project form are custom lists: the first click may only hover; click the option again. Genre and
+  Monetization are multi-select and stay open, click outside to close.
+- After **Finish** the account shows "How will you launch this project?" (Sell virtual goods / Off-platform
+  distribution / ...). Pick **Off-platform distribution** for a launcher.
 
 ## URLs
 
@@ -80,3 +90,15 @@ Open `<prefix>/dashboard` (or `/projects`) and read the page. Account menu visib
 ## Cleanup of test entities
 Launcher: "Delete launcher" on its page. Project: Project settings. Do this only for entities created in this
 session and only if the user asks.
+
+## 4. Wizard "Off-platform distribution" (observed 2026-12-17, built-in browser, F2P account)
+After **Finish** on the project form the account offers three paths; take **Off-platform distribution**. Its steps:
+1. **Item catalog**: Skip (not needed for a launcher).
+2. **Login**: Skip (nothing is created).
+3. **Launcher**: choose *Create launcher manually*, type the Launcher name, Next. **This creates the launcher with
+   Windows as the only OS.**
+4. **Add games and platforms**: the OS list can only grow. Removing Windows gives `bad request os: slice cannot be
+   downsized`, so a macOS-only launcher is not possible here: leave Windows + macOS, upload only the macOS build.
+   The game (project name, Desktop) is added automatically. The page shows the **API key (launcher ID)** and the
+   Build Loader download per OS: read it here with consent (masked), no need to dig in Games → Set up.
+   *Complete onboarding* finishes the wizard and returns to a 4-step checklist.

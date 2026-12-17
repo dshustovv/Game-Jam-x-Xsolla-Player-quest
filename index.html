@@ -1028,8 +1028,8 @@ class Component extends DCLogic {
         pill: d ? 'Downloaded' : 'Click Download', pillColor: d ? '#80EAFF' : '#9fb0b3', canSkip: false, skipLabel: '', skip: function () {} });
     }
     var register = [
-      manual('r1', 'Sign up in Free to Play account', 'Open xsolla.com/for/free-to-play-pc/account/login and sign up. Enter your first and last name, your role, the company name (your full name if you sign up as an individual) and your country or region. The password needs at least 8 characters with a digit, a capital and a lowercase letter. Every sign-in sends a confirmation code to your email.', { hasLink: true, link: 'https://xsolla.com/for/free-to-play-pc/account/login', linkText: 'Open sign-up and sign-in' }),
-      manual('r2', 'Stay signed in in your browser', 'Claude sets up your project and launcher and reads the game’s key in a browser where you are signed in: the built-in browser of the Claude desktop app, Claude in Chrome, or ego-browser on macOS. You sign in and type the confirmation code yourself, Claude never enters your password or code. Already have a project and a launcher? Claude uses them.')
+      manual('r1', 'Sign up in Free to Play account', 'Open xsolla.com/for/free-to-play-pc/account/login and sign up. Enter your first and last name, your role, the company name (your full name if you sign up as an individual) and your country or region. The password needs at least 8 characters with a digit, a capital and a lowercase letter. Later sign-ins may ask for a confirmation code from your email.', { hasLink: true, link: 'https://xsolla.com/for/free-to-play-pc/account/login', linkText: 'Open sign-up and sign-in' }),
+      manual('r2', 'Stay signed in in your browser', 'Claude sets up your project and launcher and reads the game’s key in a browser where you are signed in: the built-in browser of the Claude desktop app, Claude in Chrome, or ego-browser on macOS. You sign in and type any confirmation code yourself, Claude never enters your password or code. Claude clicks agreement buttons (Terms of Use and similar) only after you say yes to that exact button. Already have a project and a launcher? Claude uses them.')
     ];
     var M = this.state.os !== 'win';
     var prepare = [
@@ -1040,13 +1040,13 @@ class Component extends DCLogic {
     ];
     var upload = [
       manual('u1', 'Tell Claude about your game',
-        'Give Claude your game (' + (M ? 'the .app or an archive with it' : 'the game folder or its archive') + '), its name and, if you have it, your media folder (cover, icon, logo, screenshots). Agree to the browser steps: Claude creates the project and the launcher if you have none (it asks which operating systems, they cannot be removed later), reads the game’s API key (it shows only a masked form) and checks the build before the upload.'),
+        'Give Claude your game (' + (M ? 'the .app or an archive with it' : 'the game folder or its archive') + '), its name and, if you have it, your media folder (cover, icon, logo, screenshots). Agree to the browser steps: Claude creates the project and the launcher if you have none (it asks which operating systems: a launcher starts with Windows and the list can only grow, so expect Windows + macOS, you still upload only your own build), reads the game’s API key (it shows only a masked form) and checks the build before the upload.'),
       manual('u2', 'Claude uploads and publishes',
         'Claude uploads the build and sets it to Published, so players of your launcher can get it. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Wait for its summary with the start file, size and Published status, then tick the box.')
     ];
     var verify = [
       manual('v1', 'Approve the start file and Published status',
-        'Claude fills the Executable files tab from your build (' + (M ? 'the name of your .app' : 'for example game.exe') + ') and checks that the build row shows Branch = master (Published). If it still says draft, Claude offers Set as published. Read what it enters and say yes. The launcher itself stays untouched.'),
+        'Claude fills the Executable files tab from your build (' + (M ? 'the name of your .app' : 'for example game.exe') + ', it checks the file extension matches the system: ' + (M ? '.app, never a .dmg, .zip or the binary inside' : '.exe, never a .zip, .msi or an installer') + ') and checks that the build row shows Branch = master (Published). If it still says draft, Claude offers Set as published. Read what it enters and say yes. The launcher itself stays untouched.'),
       manual('v2', 'Approve the game page',
         'Claude adapts your pictures to the recommended sizes, drafts About the game, genre and system requirements from your game, and fills Game page customization and Game info. Edit the texts, say yes, then open the Draft launcher and compare. Players see the page once the launcher is published, which is a separate step. ' + (M ? 'On macOS the installer step builds one standalone installer.' : 'On Windows the installer step builds two installers: web and standalone.'))
     ];
