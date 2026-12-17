@@ -150,7 +150,7 @@ html{scroll-behavior:smooth}
     <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px">
       <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:none;color:#80EAFF">Game Jam x Xsolla Player</span>
       <h1 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">Get your jam build into the Xsolla Player</h1>
-      <p style="margin:0;font-size:19px;line-height:1.5;color:#d3dcde;max-width:520px">Nine steps take your game from a ZIP archive to a Published build and a backup package submitted to the organizers. Claude Code does the work for you: register, add one skill, sign in in your browser and approve what Claude does.</p>
+      <p style="margin:0;font-size:19px;line-height:1.5;color:#d3dcde;max-width:520px">Eight steps take your game from a ZIP archive to a Published build with its game page filled in. Claude Code does the work for you: register, add one skill, sign in in your browser and approve what Claude does.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="xq-btn" href="#quest" style="background:#80EAFF;color:#141d1f;text-decoration:none;font-weight:600;font-size:16px;padding:16px 28px;border-radius:0">Start the Battle Path</a>
         <a class="xq-btn" href="#how" style="background:transparent;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:14.5px 26px;border-radius:0;border:1.5px solid #546a6f">See how it works</a>
@@ -182,7 +182,7 @@ html{scroll-behavior:smooth}
   <!-- FACTS -->
   <section style="max-width:1200px;margin:0 auto;padding:40px 32px 72px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px">
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#95ff80;color:#141d1f">9</span><span style="color:#d3dcde">steps on the Battle Path</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#95ff80;color:#141d1f">8</span><span style="color:#d3dcde">steps on the Battle Path</span></div>
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#ffc380;color:#141d1f">2</span><span style="color:#d3dcde">platforms: macOS and Windows</span></div>
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#e84f30;color:#ffffff">1</span><span style="color:#d3dcde">API key per game</span></div>
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#80EAFF;color:#141d1f">1</span><span style="color:#d3dcde">Published build per game and platform</span></div>
@@ -242,7 +242,7 @@ html{scroll-behavior:smooth}
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;justify-content:space-between;align-items:baseline">
               <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9fb0b3">Progress</span>
-              <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:20px;color:#80EAFF">{{ doneCount }} / 9</span>
+              <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:20px;color:#80EAFF">{{ doneCount }} / {{ nSteps }}</span>
             </div>
             <div style="height:10px;background:#141d1f;border:1px solid #33454a;border-radius:0;overflow:hidden"><div class="xq-bar" style="height:100%;background:#80EAFF;border-radius:0;width:{{ pct }}%"></div></div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative">
@@ -540,7 +540,7 @@ html{scroll-behavior:smooth}
 
 
           <!-- Final step: organizer handoff -->
-          <section id="submit-game" aria-labelledby="submit-game-title" style="display:flex;flex-direction:column;gap:16px;min-width:0;scroll-margin-top:90px">
+          <sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ false }}"><section id="submit-game" aria-labelledby="submit-game-title" style="display:flex;flex-direction:column;gap:16px;min-width:0;scroll-margin-top:90px">
             <div class="xq-band" style="--a:#95ff80;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #95ff80;padding:14px 20px;background:#233134">
               <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#95ff80">09</span>
               <h2 id="submit-game-title" style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:20px">Submit your game to the organizers</h2>
@@ -586,7 +586,7 @@ html{scroll-behavior:smooth}
               <button class="xq-btn" type="button" onClick="{{ submission.toggle }}" aria-pressed="{{ submission.done }}" aria-label="{{ submission.label }}" style="align-self:flex-start;background:transparent;color:#95ff80;border:1.5px solid #95ff80;padding:12px 18px;font:600 14px 'Aktiv Grotesk',system-ui,sans-serif;cursor:pointer">{{ submitLabel }}</button>
               <p style="margin:0;font-size:13px;color:#9fb0b3">This checklist is saved in your browser. It does not verify the Airtable response or confirm acceptance into Xsolla Player.</p>
             </div>
-          </section>
+          </section></sc-if>
 
           <sc-if value="{{ hasTicket }}" hint-placeholder-val="{{ false }}">
             <div class="xq-drop" style="display:flex;align-items:stretch;background:linear-gradient(135deg,#80EAFF 0%,#9580FF 100%);color:#141d1f;border-radius:0;box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 0 4px rgba(128,234,255,.18);overflow:hidden">
@@ -760,7 +760,10 @@ function boot() {
 
 var DL_B64 = '';
 var XQ_SALT = 'xsolla-launch-quest-v1';
-var XQ_ITEMS = { r1: 100, r2: 50, p1: 50, p2: 100, u1: 100, u2: 250, v1: 100, v2: 100, s1: 100 };
+var HAS_SUBMIT = false; /* set to true to bring back step 9: submit to the organizers */
+var XQ_ITEMS = { r1: 100, r2: 50, p1: 50, p2: 100, u1: 100, u2: 250, v1: 100, v2: 100 };
+if (HAS_SUBMIT) { XQ_ITEMS.s1 = 100; }
+var N_STEPS = HAS_SUBMIT ? 9 : 8;
 var XQ_STAGES = [
   { k: 'R', ids: ['r1', 'r2'], name: 'Free to Play account', ach: 'First Steps', cls: 'xq-ch0' },
   { k: 'A', ids: ['p1', 'p2'], name: 'Skill Ready', ach: 'Skill Smith', cls: 'xq-ch1' },
@@ -771,7 +774,7 @@ var XQ_TOTAL = Object.values(XQ_ITEMS).reduce(function (sum, xp) { return sum + 
 function guessOs() { try { return /win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '') ? 'win' : 'mac'; } catch (e) { return 'mac'; } }
 var DEMO_LINES = ['> /xsolla-launcher-upload', 'Browser: signed in to Free to Play account', 'Project and launcher: created', 'API key read (shown masked), you agreed', 'Game: My Jam Game (game.zip)', 'Platform: __P__', 'Checking the build...', 'Uploading and publishing...', 'Build is Published', 'Start file set, game page draft ready for you'];
 var DEMO_CHECKS = [['Signed in to your account', 1], ['Project and launcher ready', 2], ['API key read with your consent', 3], ['Game and name read', 4], ['Platform matches your scenario', 5], ['Build checked', 6], ['Game uploaded and Published', 8]];
-var XQ_RANKS = [[0, 'Jam Rookie'], [150, 'Scout'], [350, 'Build Crafter'], [600, 'Release Master'], [900, 'Launcher Legend']];
+var XQ_RANKS = [[0, 'Jam Rookie'], [150, 'Scout'], [350, 'Build Crafter'], [600, 'Release Master'], [HAS_SUBMIT ? 900 : 800, 'Launcher Legend']];
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -867,7 +870,7 @@ class Component extends DCLogic {
   setOs(os) {
     if (os === this.state.os) return;
     // Steps and chests that depend on the platform keep a separate progress per system
-    var IDS = ['u2', 'v1', 'v2', 's1'], CH = ['B', 'C'];
+    var IDS = HAS_SUBMIT ? ['u2', 'v1', 'v2', 's1'] : ['u2', 'v1', 'v2'], CH = ['B', 'C'];
     var od = Object.assign({}, this.state.osDone || {}), cur = { ids: {}, ch: {} }, done = Object.assign({}, this.state.done), opened = Object.assign({}, this.state.opened);
     IDS.forEach(function (id) { if (done[id]) cur.ids[id] = true; delete done[id]; });
     CH.forEach(function (k) { if (opened[k]) cur.ch[k] = true; delete opened[k]; });
@@ -898,7 +901,7 @@ class Component extends DCLogic {
     var rb = this.rankOf(this.xpOf(prev)), ra = this.rankOf(this.xpOf(next));
     var finale = Object.keys(XQ_ITEMS).every(function (id) { return next[id]; });
     var msg = '', burst = '', chime = 'ok';
-    if (finale) { msg = 'All nine steps marked done, including your organizer submission. The organizers will review your package. +' + gained + ' XP'; burst = 'big'; chime = 'big'; }
+    if (finale) { msg = 'All steps marked done: your build is Published and the page is filled in. +' + gained + ' XP'; burst = 'big'; chime = 'big'; }
     else if (last) { msg = 'Stage complete. Chest ready to open: ' + last.name + '. +' + gained + ' XP'; burst = 'big'; chime = 'stage'; }
     else if (ra !== rb) { msg = 'Rank up: ' + ra + '. +' + gained + ' XP'; burst = 'small'; chime = 'stage'; }
     else if (fromReceipt) { msg = 'Verified by your receipt. +' + gained + ' XP'; burst = 'small'; }
@@ -1085,9 +1088,9 @@ class Component extends DCLogic {
     });
     function count(list) { return list.filter(function (x) { return x.done; }).length; }
     var cr = count(register), cp = count(prepare), cu = count(upload), cv = count(verify);
-    var total = cr + cp + cu + cv + (submission.done ? 1 : 0);
+    var total = cr + cp + cu + cv + (HAS_SUBMIT && submission.done ? 1 : 0);
     var xp = this.xpOf(map);
-    var status = total === 9 ? 'Quest complete. Organizer submission marked done.' : total === 0 ? 'Start with stage 0.' : (9 - total) + ' steps to go.';
+    var status = total === N_STEPS ? 'Quest complete. Your build is Published and the game page is filled in.' : total === 0 ? 'Start with stage 0.' : (N_STEPS - total) + ' steps to go.';
     var doneR = cr === 2, doneA = cp === 2, doneB = cu === 2, doneC = cv === 2;
     var palette = { ok: ['Passed', '#80EAFF'], fail: ['Failed', '#e84f30'], soft: ['Not confirmed', '#ffc380'], idle: ['Waiting', '#9fb0b3'] };
     var labels = ['Build Loader came from Xsolla', 'Real API key accepted', 'Game name matches', 'Game uploaded and Published', 'Platform matches your scenario', 'Build listed by Xsolla', 'Receipt is untouched', 'Receipt is fresh'];
@@ -1103,18 +1106,18 @@ class Component extends DCLogic {
     var starts = [], acc = 0; DEMO_LINES.forEach(function (l) { starts.push(acc + l.length); acc += l.length + 1; });
     var demoChecks = DEMO_CHECKS.map(function (c) { var ok = dn >= starts[c[1]]; return { label: c[0], pill: ok ? 'Passed' : 'Waiting', color: ok ? '#80EAFF' : '#546a6f' }; });
     var demoOk = dn >= full.length;
-    var allItems = register.concat(prepare, upload, verify, [submission]), nxt = null;
+    var allItems = register.concat(prepare, upload, verify, HAS_SUBMIT ? [submission] : []), nxt = null;
     for (var q = 0; q < allItems.length; q++) { if (!allItems[q].done) { nxt = allItems[q]; break; } }
-    var cloudSay = this.state.toast || (nxt ? 'Next: ' + nxt.title : 'Organizer submission marked done. Keep your package while the organizers review it.');
+    var cloudSay = this.state.toast || (nxt ? 'Next: ' + nxt.title : 'All steps done: your build is Published and the game page is filled in.');
     var achList = (function () {
-        var op = self.state.opened, all13 = total === 9 && XQ_STAGES.every(function (x) { return op[x.k]; });
+        var op = self.state.opened, all13 = total === N_STEPS && XQ_STAGES.every(function (x) { return op[x.k]; });
         var list = [
           { name: 'First Steps', desc: 'Your Free to Play account is ready and you are signed in for Claude.', done: !!op.R, source: 'From chest: Free to Play account' },
           { name: 'Skill Smith', desc: 'The upload skill is installed in Claude Code.', done: !!op.A, source: 'From chest: Skill Ready' },
           { name: 'Build Publisher', desc: 'Your game was handed to Claude, uploaded and set to Published.', done: !!op.B, source: 'From chest: Published Build' },
           { name: 'Live Build', desc: 'The start file and the game page are set and the Published build is ready for players.', done: !!op.C, source: 'From chest: Game Page' },
           { name: 'Release Master', desc: 'You collected 600 XP or more on the Battle Path.', done: xp >= 600, source: 'Special: reach 600 XP' },
-          { name: 'Completionist', desc: 'All nine steps done and all four chests opened.', done: all13, source: 'Special: finish everything' }
+          { name: 'Completionist', desc: 'All steps done and all four chests opened.', done: all13, source: 'Special: finish everything' }
         ];
         var chestOf = ['R', 'A', 'B', 'C'];
         return list.map(function (a, i) {
@@ -1135,11 +1138,11 @@ class Component extends DCLogic {
       scenario: scenario, isMac: M, isWin: !M,
       macBg: M ? '#80EAFF' : 'transparent', macFg: M ? '#141d1f' : '#d3dcde', winBg: !M ? '#80EAFF' : 'transparent', winFg: !M ? '#141d1f' : '#d3dcde',
       setMac: function () { self.setOs('mac'); }, setWin: function () { self.setOs('win'); },
-      ctaText: 'Your build is Published and the game page is filled in: name, description, icon and cover. That is the end of the quest. Submit your backup package to the organizers in the final step above.',
+      ctaText: 'Your build is Published and the game page is filled in: name, description, icon and cover. That is the end of the quest.',
       ticketRoute: 'Route: Free to Play account, Published build, ' + (M ? 'macOS build' : 'Windows build') + '. Admit one Published game.',
       cloudSay: cloudSay, cloudPop: this.state.cloudPop,
       prepareCount: cp, uploadCount: cu, verifyCount: cv,
-      doneCount: total, pct: Math.round(xp / XQ_TOTAL * 100), statusLine: status,
+      nSteps: N_STEPS, showSubmit: HAS_SUBMIT, doneCount: total, pct: Math.round(xp / XQ_TOTAL * 100), statusLine: status,
       xp: xp, xpMax: XQ_TOTAL, rankName: this.rankOf(xp), xpPop: this.state.xpPop, hasXpPop: !!this.state.xpPop,
       chests: XQ_STAGES.map(function (st) {
         var dn = st.ids.every(function (id) { return map[id]; }), op = !!self.state.opened[st.k];
