@@ -92,7 +92,7 @@ button.xq-mini.xq-canopen{cursor:pointer;border-color:#ffc380}
 @keyframes xq-haz{from{background-position:0 0,0 0}to{background-position:39.6px 0,0 0}}
 @keyframes xq-reveal{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes xq-slidein{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-@supports (animation-timeline:view()){.xq-reveal:not(.xq-glow){animation:xq-reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}.xq-band.xq-reveal{animation:xq-slidein linear backwards,xq-haz 3.5s linear infinite;animation-timeline:view(),auto;animation-range:entry 0% entry 45%,normal}}
+/* scroll-reveal removed: content is always visible */
 .xq-num{display:inline-block;align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-.03em;padding:8px 16px}
 .xq-ico{transition:background .2s,transform .2s}.xq-ico:hover{background:#80EAFF!important;color:#141d1f!important;transform:translateY(-1px)}
 .xq-nav a{position:relative;transition:color .2s}.xq-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:#80EAFF;transition:right .25s}.xq-nav a:hover{color:#fff!important}.xq-nav a:hover::after{right:0}
@@ -101,6 +101,15 @@ button.xq-mini.xq-canopen{cursor:pointer;border-color:#ffc380}
 
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* always show full step cards: no fixed height, no hover-to-expand */
+.xq-cell{height:auto!important;display:flex}
+.xq-cell>.xq-card{flex:1}
+.xq-cell>.xq-card{position:relative!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.xq-cell>.xq-card .xq-body{min-height:0!important;overflow:visible!important}
+.xq-more{max-height:none!important;opacity:1!important;overflow:visible!important}
+.xq-clamp{-webkit-line-clamp:unset!important;overflow:visible!important;display:block!important}
+.xq-cell>.xq-card:hover{box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -173,10 +182,10 @@ html{scroll-behavior:smooth}
   <!-- FACTS -->
   <section style="max-width:1200px;margin:0 auto;padding:40px 32px 72px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px">
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#95ff80;color:#141d1f">9</span><span style="color:#d3dcde">steps on the Battle Path</span></div>
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#ffc380;color:#141d1f">2</span><span style="color:#d3dcde">platforms: macOS and Windows</span></div>
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#e84f30;color:#ffffff">1</span><span style="color:#d3dcde">API key per game</span></div>
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#80EAFF;color:#141d1f">1</span><span style="color:#d3dcde">Published build per game and platform</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#95ff80;color:#141d1f">9</span><span style="color:#d3dcde">steps on the Battle Path</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#ffc380;color:#141d1f">2</span><span style="color:#d3dcde">platforms: macOS and Windows</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#e84f30;color:#ffffff">1</span><span style="color:#d3dcde">API key per game</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#80EAFF;color:#141d1f">1</span><span style="color:#d3dcde">Published build per game and platform</span></div>
     </div>
   </section>
 
@@ -187,32 +196,32 @@ html{scroll-behavior:smooth}
       <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance">Four stages, then submit your game</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px">
-      <div class="xq-card xq-reveal" style="--s:#95ff80;background:#233134;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
+      <div class="xq-card xq-reveal" style="--s:#95ff80;background:#233134;padding:28px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
         <span class="xq-num" style="background:#95ff80;color:#141d1f">01</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Register</h3>
-        <p style="margin:0;color:#d3dcde">Sign up in Free to Play account and stay signed in in your browser. It takes a few minutes and a confirmation code from your email. Claude creates the project and the launcher for you.</p>
+        <p style="margin:0;color:#d3dcde">Sign up in Free to Play account and stay signed in in your browser. It takes a few minutes. Claude creates the project and the launcher for you.</p>
         </div>
       </div>
-      <div class="xq-card xq-reveal" style="--s:#ffc380;background:#233134;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
+      <div class="xq-card xq-reveal" style="--s:#ffc380;background:#233134;padding:28px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
         <span class="xq-num" style="background:#ffc380;color:#141d1f">02</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Prepare</h3>
         <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Use a Mac with macOS 12.4 or newer and add one skill to Claude Code. Claude finds or fetches Build Loader itself.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Use a Windows 10 (64-bit) PC and add one skill to Claude Code. Claude finds or fetches Build Loader itself. Keep the game path in Latin letters.</span></div>
         </div>
       </div>
-      <div class="xq-card xq-reveal" style="--s:#e84f30;background:#233134;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
+      <div class="xq-card xq-reveal" style="--s:#e84f30;background:#233134;padding:28px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
         <span class="xq-num" style="background:#e84f30;color:#ffffff">03</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Upload</h3>
         <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Give Claude your .app and the name. With your consent it sets up the project and launcher, reads the game’s key, checks the build, uploads it and sets it to Published.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Give Claude your game folder and the name. With your consent it sets up the project and launcher, reads the game’s key, checks the build, uploads it and sets it to Published.</span></div>
         </div>
       </div>
-      <div class="xq-card xq-reveal" style="--s:#80EAFF;background:#233134;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
+      <div class="xq-card xq-reveal" style="--s:#80EAFF;background:#233134;padding:28px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
         <span class="xq-num" style="background:#80EAFF;color:#141d1f">04</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Finish</h3>
-        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Claude sets the .app start file, adapts your pictures and drafts the game page texts. You approve each step. The finish: a Published build with its game page filled in.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Claude sets the .exe start file, adapts your pictures and drafts the game page texts. You approve each step. Web and standalone installers follow later.</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Claude sets the .app start file, adapts your pictures and drafts the game page texts. You approve each step. The finish: a Published build with its game page filled in.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Claude sets the .exe start file, adapts your pictures and drafts the game page texts. You approve each step.</span></div>
         </div>
       </div>
     </div>
@@ -220,7 +229,7 @@ html{scroll-behavior:smooth}
 
   <!-- CHECKLIST -->
   <section id="quest" style="background:#141d1f;border-top:1px solid #33454a;border-bottom:1px solid #33454a">
-    <div style="max-width:1200px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:40px">
+    <div style="max-width:1200px;margin:0 auto;padding:44px 32px;display:flex;flex-direction:column;gap:40px">
       <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
         <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#80EAFF">Battle Path</span>
         <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance">Tick each step as you finish it</h2>
@@ -297,7 +306,7 @@ html{scroll-behavior:smooth}
           <!-- Stage 0 -->
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="xq-band xq-reveal" style="--a:#ffc380;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #ffc380;padding:14px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#233134"><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#ffc380">00</span><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em">Register in Free to Play account</span><span style="margin-left:auto;font-size:12px;font-weight:600;background:#233134;color:#d3dcde;padding:4px 10px">{{ registerCount }} of 2</span></div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;align-items:stretch">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;align-items:stretch">
             <sc-for list="{{ register }}" as="it" hint-placeholder-count="3">
   <div class="xq-cell"><div class="xq-card xq-reveal {{ it.glow }}" style="--s:{{ it.stripe }};background:#233134;display:flex;flex-direction:column;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0">
@@ -352,7 +361,7 @@ html{scroll-behavior:smooth}
           <!-- Stage 1 -->
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="xq-band xq-reveal" style="--a:#95ff80;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #95ff80;padding:14px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#233134"><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#95ff80">01</span><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em">Install the skill</span><span style="margin-left:auto;font-size:12px;font-weight:600;background:#233134;color:#d3dcde;padding:4px 10px">{{ prepareCount }} of 2</span></div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;align-items:stretch">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;align-items:stretch">
             <sc-for list="{{ prepare }}" as="it" hint-placeholder-count="3">
   <div class="xq-cell"><div class="xq-card xq-reveal {{ it.glow }}" style="--s:{{ it.stripe }};background:#233134;display:flex;flex-direction:column;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0">
@@ -412,7 +421,7 @@ html{scroll-behavior:smooth}
           <!-- Stage 2 -->
           <div style="display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #80EAFF;padding:14px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#233134"><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#80EAFF">02</span><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em">{{ uploadTitle }}</span><span style="margin-left:auto;display:flex;gap:8px"><span style="font-size:12px;font-weight:600;background:#233134;color:#9fb0b3;padding:4px 10px">Mac and Windows</span><span style="font-size:12px;font-weight:600;background:#233134;color:#d3dcde;padding:4px 10px">{{ uploadCount }} of 2</span></span></div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;align-items:stretch">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;align-items:stretch">
             <sc-for list="{{ upload }}" as="it" hint-placeholder-count="3">
   <div class="xq-cell"><div class="xq-card xq-reveal {{ it.glow }}" style="--s:{{ it.stripe }};background:#233134;display:flex;flex-direction:column;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0">
@@ -478,7 +487,7 @@ html{scroll-behavior:smooth}
           <!-- Stage 3 -->
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="xq-band xq-reveal" style="--a:#e84f30;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #e84f30;padding:14px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#233134"><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#e84f30">03</span><span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em">Finish the game page</span><span style="margin-left:auto;font-size:12px;font-weight:600;background:#233134;color:#d3dcde;padding:4px 10px">{{ verifyCount }} of 2</span></div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;align-items:stretch">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;align-items:stretch">
             <sc-for list="{{ verify }}" as="it" hint-placeholder-count="3">
   <div class="xq-cell"><div class="xq-card xq-reveal {{ it.glow }}" style="--s:{{ it.stripe }};background:#233134;display:flex;flex-direction:column;min-width:0">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 0">
@@ -574,7 +583,7 @@ html{scroll-behavior:smooth}
                 <h3 style="margin:0 0 10px;font-size:18px">4. Confirm the handoff</h3>
                 <p style="margin:0;color:#d3dcde">Click Submit in Airtable and wait for “Thank you for submitting the form!” Then return here and mark this step done. Uploading the ZIP to Drive alone does not submit your application; you must also submit the Airtable form. For a new build version, send a new response and ZIP. Keep your local copy until the organizers finish their review.</p>
               </div>
-              <button class="xq-btn" type="button" onClick="{{ submission.toggle }}" aria-pressed="{{ submission.done }}" aria-label="{{ submission.label }}" style="align-self:flex-start;background:transparent;color:#95ff80;border:1.5px solid #95ff80;padding:12px 18px;font:600 14px 'Aktiv Grotesk',system-ui,sans-serif;cursor:pointer">{{ submission.done ? 'Submitted — marked done' : 'I submitted the form and ZIP' }}</button>
+              <button class="xq-btn" type="button" onClick="{{ submission.toggle }}" aria-pressed="{{ submission.done }}" aria-label="{{ submission.label }}" style="align-self:flex-start;background:transparent;color:#95ff80;border:1.5px solid #95ff80;padding:12px 18px;font:600 14px 'Aktiv Grotesk',system-ui,sans-serif;cursor:pointer">{{ submitLabel }}</button>
               <p style="margin:0;font-size:13px;color:#9fb0b3">This checklist is saved in your browser. It does not verify the Airtable response or confirm acceptance into Xsolla Player.</p>
             </div>
           </section>
@@ -604,14 +613,14 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- GOOD TO KNOW -->
-  <section id="achievements" style="max-width:1200px;margin:0 auto;padding:72px 32px 24px;display:flex;flex-direction:column;gap:24px">
+  <section id="achievements" style="max-width:1200px;margin:0 auto;padding:40px 32px 16px;display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:6px solid #ffc380;padding:14px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#233134">
       <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:22px;color:#ffc380">AC</span>
       <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:24px">Achievements</h2>
       <span style="margin-left:auto;font-size:13px;font-weight:600;padding:3px 10px;background:#141d1f;color:#d3dcde">{{ achCount }} of {{ achTotal }} unlocked</span>
     </div>
     <p style="margin:0;max-width:720px;color:#9fb0b3;font-size:15px">Chests hold rewards for finished stages. Open a chest to earn its achievement. A few achievements are not in any chest: you earn them by doing something special.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;align-items:stretch">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;align-items:stretch">
       <sc-for list="{{ achievements }}" as="ac" hint-placeholder-count="7">
         <div class="xq-ach {{ ac.cls }}" style="background:#233134;border-top:4px solid {{ ac.color }};padding:18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
@@ -626,7 +635,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section id="notes" style="max-width:1200px;margin:0 auto;padding:80px 32px;display:flex;flex-direction:column;gap:32px">
+  <section id="notes" style="max-width:1200px;margin:0 auto;padding:44px 32px;display:flex;flex-direction:column;gap:32px">
     <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
       <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#80EAFF">Good to know</span>
       <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance">Three rules that save you an evening</h2>
@@ -651,7 +660,7 @@ html{scroll-behavior:smooth}
   <section style="max-width:1200px;margin:0 auto;padding:0 32px 80px">
     <div style="background:#80EAFF;color:#141d1f;border-radius:0;padding:48px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
       <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px">
-        <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-0.02em;color:#141d1f;text-wrap:balance">Later: Generate installer</h2>
+        <h2 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);line-height:1.12;letter-spacing:-0.02em;color:#141d1f;text-wrap:balance">That is the finish line</h2>
         <p style="margin:0;color:#141d1f;max-width:560px">{{ ctaText }}</p>
       </div>
       <a class="xq-btn" href="#quest" style="background:#141d1f;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:16px 28px;border-radius:0">Back to the Battle Path</a>
@@ -662,7 +671,7 @@ html{scroll-behavior:smooth}
   <footer style="border-top:1px solid #33454a">
     <div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:#9fb0b3;font-size:13px">
       <span>Game Jam x Xsolla Player. Based on Build Loader 1.23.0.</span>
-      <span>Publishing the launcher installer to players is a separate step after this Battle Path.</span>
+      <span>Launcher publishing is not part of this Battle Path.</span>
     </div>
   </footer>
 </div>
@@ -1117,7 +1126,7 @@ class Component extends DCLogic {
         });
       })();
     return {
-      submission: submission, register: register, registerCount: cr, prepare: prepare, upload: upload, verify: verify, checks: checks,
+      submitLabel: submission.done ? 'Submitted — marked done' : 'I submitted the form and ZIP', submission: submission, register: register, registerCount: cr, prepare: prepare, upload: upload, verify: verify, checks: checks,
       demoText: dtext + (dtyping ? '\u258C' : ''), demoChecks: demoChecks, demoPill: demoOk ? 'Done' : 'Running...', demoPillBg: demoOk ? '#80EAFF' : '#ffc380',
       hasTicket: cr + cp + cu + cv === 8, ticketGame: (this.state.gameName || 'Your jam game'), ticketNo: tnum, ticketDate: tdate,
       macLabel: '#80EAFF', winLabel: '#80EAFF',
