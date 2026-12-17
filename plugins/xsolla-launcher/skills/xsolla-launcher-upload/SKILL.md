@@ -1,6 +1,6 @@
 ---
 name: xsolla-launcher-upload
-description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Published (visible to players) and bring them to one step before launcher generation (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Also use when they have no project or launcher yet and want Claude to create them in the account through a browser (references/pa_browser_setup.md). Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
+description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Published (visible to players) and finish with the build Published and the game page filled in (name, description, icon, cover) (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Also use when they have no project or launcher yet and want Claude to create them in the account through a browser (references/pa_browser_setup.md). Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
 ---
 
 # Xsolla Player Uploader: upload a game build
@@ -122,14 +122,15 @@ no changes to launcher settings, unless the user explicitly asks. Only the **gam
 |---|---|---|
 | `check` | dry run: build unpacked, platform and start file detected — nothing uploaded | they want to see whether the build is fine first |
 | `upload` | build uploaded and Published, `RESULT: SUCCESS` | they will do the PA part themselves |
-| **`ready`** (default) | upload + PA checklist up to **one step before Generate installer**: build row Published, Executable files filled in | normal case **today** |
+| **`ready`** (default, the final step) | upload + PA checklist: build row Published, Executable files filled in, game page filled in (name, description, icon, cover) | normal case |
 | `launcher` | + Generate installer, Get installer, download/verify/install the launcher | only if the user explicitly asks for it |
 
-Launcher **installer generation is currently unstable**, so by default stop at `ready`: end with "everything is ready
-for Generate installer" and say in one line that generation is the next, separate step they can ask for later. If the
-user says "до конца / including the launcher / до генерации включительно", use `launcher` and warn once that
-generation may fail or take hours — then report what PA shows rather than retrying in a loop. Accept the stop point
-in their words ("только проверь", "только загрузи", "до генерации") and name the chosen stop point in your first reply.
+**The last step of the normal flow is a Published build with its game page filled in** (game name, description, icon,
+cover/background, plus logo and system requirements when known). Do not suggest Generate installer, Get installer or
+launcher Publish at the end and do not mention them as a next step. Use `launcher` only if the user asks for the launcher
+build in their own words ("до конца / including the launcher / сгенерируй лаунчер"); then warn once that generation may
+fail or take hours and report what PA shows rather than retrying in a loop. Accept the stop point in their words
+("только проверь", "только загрузи") and name the chosen stop point in your first reply.
 
 Run steps 2–4 back to back without checking in (stop earlier for `check` / `upload`); stop only for the cases in step 2 or a failure you can't fix.
 
@@ -182,16 +183,15 @@ the key of *this* game again. "Default region already exists…" during init is 
 
 ## 5. Clicks in PA — up to the stop point, with their real values
 
-For stop point `ready` (default), a short checklist that ends right before generation:
+For stop point `ready` (default), a short checklist; its last item is the filled game page:
 
 1. **Check**: game → Set up → Builds › Game builds → row `<descr>`, column **Branch** = master (Published); also listed under
    *Branches* (the table can lag a minute — refresh). After `--stage none`, or if the Branch is not the published one: pencil → **Set as published** → confirm → Close.
 2. **Executable files** tab: per OS the start file exactly as in `SUMMARY executable_macos=` / `executable_windows=`
    (e.g. `Sherwood Legend 2.app`, `Game.exe`). Redistributables (VC++ etc.) → *Redistributables* tab.
-3. If they gave a media folder (or ask for it): the launcher game page, see section 5b.
-4. Ask them to confirm, then finish: "The build is Published and configured — the next step is **Generate
-   installer** (Launcher → Edit launcher → Settings → Launcher build → Generate in *Draft*). It's unstable right now,
-   so we stop here; ask me when you want to do it."
+3. The game page, see section 5b: **name** (game title), **About the game** (description), **icon** and **cover/background** (plus logo and system requirements when known). Use the media folder if they gave one, otherwise ask for a picture or offer to make the icon and cover from what the game itself provides (never invent artwork the user has not approved). The step is done only when each of these four fields is filled and the user has seen the result in the Draft launcher.
+4. Ask them to confirm, then finish with a short list: build Published (Branch = master), start file, and the four page
+   fields filled. That is the end of the normal flow; say nothing about installer generation unless asked.
 
 Only for stop point `launcher` continue with:
 

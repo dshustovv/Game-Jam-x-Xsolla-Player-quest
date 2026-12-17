@@ -212,7 +212,7 @@ html{scroll-behavior:smooth}
         <span class="xq-num" style="background:#80EAFF;color:#141d1f">04</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Finish</h3>
-        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Claude sets the .app start file, adapts your pictures and drafts the game page texts. You approve each step. One standalone installer follows later.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Claude sets the .exe start file, adapts your pictures and drafts the game page texts. You approve each step. Web and standalone installers follow later.</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Claude sets the .app start file, adapts your pictures and drafts the game page texts. You approve each step. The finish: a Published build with its game page filled in.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Claude sets the .exe start file, adapts your pictures and drafts the game page texts. You approve each step. Web and standalone installers follow later.</span></div>
         </div>
       </div>
     </div>
@@ -1048,16 +1048,16 @@ class Component extends DCLogic {
       manual('v1', 'Approve the start file and Published status',
         'Claude fills the Executable files tab from your build (' + (M ? 'the name of your .app' : 'for example game.exe') + ', it checks the file extension matches the system: ' + (M ? '.app, never a .dmg, .zip or the binary inside' : '.exe, never a .zip, .msi or an installer') + ') and checks that the build row shows Branch = master (Published). If it still says draft, Claude offers Set as published. Read what it enters and say yes. The launcher itself stays untouched.'),
       manual('v2', 'Approve the game page',
-        'Claude adapts your pictures to the recommended sizes, drafts About the game, genre and system requirements from your game, and fills Game page customization and Game info. Edit the texts, say yes, then open the Draft launcher and compare. Players see the page once the launcher is published, which is a separate step. ' + (M ? 'On macOS the installer step builds one standalone installer.' : 'On Windows the installer step builds two installers: web and standalone.'))
+        'Claude adapts your pictures to the recommended sizes, drafts About the game, genre and system requirements from your game, and fills Game page customization and Game info. Edit the texts, say yes, then open the Draft launcher and compare. This is the last step: the build is Published and the page has a name, a description, an icon and a cover.')
     ];
     var scenario = M ? [
       { title: 'Build Loader', text: 'Claude finds BuildLoader.zip for macOS (macOS 12.4 or newer). The tool is Mac/build_loader.' },
       { title: 'Claude Code skill', text: 'Claude runs Build Loader on this computer, so the game must be built for macOS.' },
-      { title: 'Installer', text: 'Only a standalone installer is generated for macOS.' }
+      { title: 'Finish', text: 'The quest ends with a Published build and a filled game page: name, description, icon and cover.' }
     ] : [
       { title: 'Build Loader', text: 'Claude finds BuildLoader.zip for Windows (Windows 10 64-bit). The tool is Win\\build_loader.exe.' },
       { title: 'Claude Code skill', text: 'Claude runs Build Loader on this computer, so the game must be built for Windows. Keep the game path in Latin letters, under 260 characters.' },
-      { title: 'Installer', text: 'Two installers: a small web installer that needs internet and a standalone one that works offline.' }
+      { title: 'Finish', text: 'The quest ends with a Published build and a filled game page: name, description, icon and cover.' }
     ];
     var submission = manual('s1', 'Submit your game to the organizers', 'Mark this step done only after Airtable confirms: Thank you for submitting the form!');
     var _all = register.concat(prepare, upload, verify, [submission]);
@@ -1126,9 +1126,8 @@ class Component extends DCLogic {
       scenario: scenario, isMac: M, isWin: !M,
       macBg: M ? '#80EAFF' : 'transparent', macFg: M ? '#141d1f' : '#d3dcde', winBg: !M ? '#80EAFF' : 'transparent', winFg: !M ? '#141d1f' : '#d3dcde',
       setMac: function () { self.setOs('mac'); }, setWin: function () { self.setOs('win'); },
-      ctaText: M ? 'Once your build is Published and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For macOS one standalone installer is built, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.'
-                 : 'Once your build is Published and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For Windows two installers are built, a web one and a standalone one, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.',
-      ticketRoute: 'Route: Free to Play account, Published build, ' + (M ? 'macOS standalone installer' : 'Windows web and standalone installers') + '. Admit one Published game.',
+      ctaText: 'Your build is Published and the game page is filled in: name, description, icon and cover. That is the end of the quest. Submit your backup package to the organizers in the final step above.',
+      ticketRoute: 'Route: Free to Play account, Published build, ' + (M ? 'macOS build' : 'Windows build') + '. Admit one Published game.',
       cloudSay: cloudSay, cloudPop: this.state.cloudPop,
       prepareCount: cp, uploadCount: cu, verifyCount: cv,
       doneCount: total, pct: Math.round(xp / XQ_TOTAL * 100), statusLine: status,
